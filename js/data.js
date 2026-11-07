@@ -78,59 +78,65 @@ window.DATA = {
   /* The first four are featured on the page; the rest live under "More projects". */
   projects: [
     {
-      id: "analyst-studio", title: "Analyst Studio", tag: "Agentic AI data analyst",
+      id: "analyst-studio", title: "Analyst Studio", tag: "AI data analyst for small vendors",
       video: "media/videos/analyst-studio.mp4", loop: "media/videos/analyst-studio-loop.mp4", poster: "media/videos/analyst-studio.jpg",
-      desc: "An AI-powered data analyst that transforms messy sales data into validated insights, actionable strategies and interactive reports.",
+      desc: "Small vendors often spend hours turning sales files into answers. Analyst Studio does that work in minutes: upload your files and it links them, cleans them, runs exploratory data analysis, and returns a report, a dashboard and insights in separate tabs.",
       stats: [
-        { n: "5/12 → 12/12", l: "planted-answer benchmark" },
-        { n: "419", l: "automated tests" },
-        { n: "31,047", l: "rows cross-checked vs Excel pivots" },
-        { n: "13", l: "stage LangGraph pipeline" }
+        { n: "~90%", l: "less analysis time" },
+        { n: "&lt;5 min", l: "for a full run" },
+        { n: "14", l: "stage LangGraph pipeline" },
+        { n: "8", l: "linked files joined automatically" }
       ],
       points: [
-        "<b>13-stage LangGraph pipeline</b> for profiling, relationship detection, clarification, cleaning, analysis, critique, strategy generation and reporting.",
-        "<b>Multi-file analysis:</b> up to 8 CSV, Excel or JSON files (50 MB total) with safe joins and automatic ER diagram generation.",
-        "<b>Automated cleaning</b> of inconsistent dates, prices, labels and duplicates, with a log of every change.",
-        "<b>Business-ready outputs:</b> interactive dashboards, evidence-backed reports, ranked strategies, KPIs and a Power BI starter pack.",
-        "<b>Reliability engineering:</b> deterministic calculations, numerical-claim validation and a rules-only fallback."
+        "<b>Trust by design:</b> the AI never touches the raw data. A 14-stage LangGraph pipeline plans the analysis, and code does every calculation.",
+        "<b>Critic step</b> checks the results before they reach you. Every key figure in the demo report matched an independent calculation.",
+        "<b>Lens, an AI agent,</b> lets you ask plain-language questions about any tab. It joins up to 8 linked files automatically.",
+        "<b>Transparent cleaning:</b> every cleaning change is logged in plain language."
       ],
-      tech: ["Python", "LangGraph", "FastAPI", "React", "TypeScript", "Vite", "pandas", "SciPy"],
-      links: [{ label: "GitHub", url: "https://github.com/sahithi-kanjarla/Analyst_Studio.git" }]
+      tech: ["Python", "FastAPI", "LangGraph", "React", "TypeScript"], extraTech: ["DuckDB"],
+      links: [
+        { label: "Live app", url: "http://analyst-studio.up.railway.app/" },
+        { label: "GitHub", url: "https://github.com/sahithi-kanjarla/Analyst_Studio.git" }
+      ]
     },
     {
-      id: "tribunal", title: "Tribunal", tag: "Multi-agent AI debate system",
+      id: "tribunal", title: "Tribunal", tag: "Multi-agent LLM debate system",
       video: "media/videos/tribunal.mp4", loop: "media/videos/tribunal-loop.mp4", poster: "media/videos/tribunal.jpg",
-      desc: "A multi-agent system that uses independent AI models to solve problems, challenge each other's reasoning and produce a judge-selected final answer.",
+      desc: "Gemini, Groq and Mistral agents answer each question independently, critique each other anonymously, and a judge agent gives the verdict. Built from scratch without an agent framework.",
       stats: [
-        { n: "471", l: "backend tests passed" },
-        { n: "339", l: "frontend tests passed" },
-        { n: "3", l: "debaters: Solver, Skeptic, Fact-Checker" },
-        { n: "2", l: "benchmarks: GSM8K, MATH-500" }
+        { n: "85%", l: "on 60 held-out MMLU-Pro questions" },
+        { n: "63–83%", l: "single-model range" },
+        { n: "77%", l: "majority vote" }
       ],
       points: [
-        "<b>Multi-agent debate:</b> 3 debaters independently answer and critique one another across 1–3 rounds before a judge selects the final response.",
-        "<b>Reasoning visualization:</b> live debate interface with an interactive debate graph, critique tracking, consensus charts and a “mistakes caught” verdict.",
-        "<b>Reliable orchestration:</b> anonymous response labeling, provider fallback chains, retries, response caching and live progress via <b>Server-Sent Events</b>.",
-        "<b>Evaluation framework:</b> benchmark harness comparing single models, majority voting and debate, with statistical tests.",
-        "<b>Testing &amp; deployment:</b> lint checks passed, GitHub Actions CI and a Docker-based deployment setup."
+        "<b>Beat every baseline:</b> scored <b>85%</b> on 60 held-out MMLU-Pro questions, ahead of every single model (63% to 83%) and a majority vote (77%).",
+        "<b>Rigorous evaluation:</b> the test set was frozen and the comparison declared in advance. A guard blocks any run if the prompts or config change.",
+        "<b>Built from scratch:</b> independent answers, anonymous critiques and a judge, with no agent framework.",
+        "<b>Production setup:</b> deployed with Docker on Render, with CI and rate limits."
       ],
-      tech: ["Python", "FastAPI", "React", "TypeScript", "Tailwind CSS", "SQLite", "Docker", "GitHub Actions"],
-      links: [{ label: "GitHub", url: "https://github.com/sahithi-kanjarla/AgentDebate_System.git" }]
+      tech: ["Python", "FastAPI", "React", "TypeScript", "Docker"], extraTech: ["asyncio", "Gemini", "Groq", "Mistral"],
+      links: [
+        { label: "Live app", url: "https://tribunal-a8kg.onrender.com" },
+        { label: "GitHub", url: "https://github.com/sahithi-kanjarla/AgentDebate_System.git" }
+      ]
     },
     {
-      id: "safewrite-mcp", title: "safewrite-mcp", tag: "Safety layer for AI agents that write to databases", image: "media/projects/safewrite-mcp.gif", hue: ["#5d7a4f", "#a9c28b"],
-      desc: "A safety layer for AI agents that write to databases. It previews the real impact of a change, asks a human before risky ones, and can undo them.",
+      id: "safewrite-mcp", title: "safewrite-mcp", tag: "Safety guard for AI agents that change databases", image: "media/projects/safewrite-mcp.gif", hue: ["#5d7a4f", "#a9c28b"],
+      desc: "AI agents with database write access can do real damage. safewrite-mcp sits between the agent and the database: it shows what a change will actually do before it runs, asks a human before risky changes, blocks dangerous ones, and can undo the last change.",
       stats: [
-        { n: "72/72", l: "test attacks blocked" },
-        { n: "60/72", l: "reached the data with no guard" }
+        { n: "72/72", l: "dangerous statements stopped without approval" },
+        { n: "Byte-exact", l: "undo restores the database" }
       ],
       points: [
-        "Lets an AI agent propose database writes but not make risky ones without a human.",
-        "Each change is <b>dry-run, audited and undoable</b>.",
-        "Blocked <b>72 of 72</b> test attacks, versus 60 of 72 reaching the data with no guard."
+        "Tested on <b>72 dangerous SQL statements</b>, including missing WHERE clauses, hidden cascades and stacked commands. None ran without a human's approval.",
+        "<b>Undo restores the database exactly, byte for byte.</b>",
+        "Works with <b>Claude Code</b> and <b>VS Code Copilot</b>.",
+        "<b>Published on PyPI.</b>"
       ],
-      tech: ["Python", "MCP", "SQLite", "sqlglot", "pytest", "GitHub Actions"], extraTech: ["AI agent safety"],
-      links: [{ label: "GitHub", url: "https://github.com/sahithi-kanjarla/Safewrite_mcp.git" }]
+      tech: ["Python", "SQLite", "GitHub Actions"], extraTech: ["MCP", "sqlglot", "pytest", "PyPI"],
+      links: [
+        { label: "GitHub", url: "https://github.com/sahithi-kanjarla/Safewrite_mcp.git" }
+      ]
     },
     {
       id: "doodledance", title: "DoodleDance", tag: "Real-time multiplayer dance app",
@@ -180,34 +186,47 @@ window.DATA = {
     },
     {
       // TODO: drop the screenshot at media/projects/greenswap.png (a green placeholder shows until then)
-      id: "greenswap", title: "GreenSwap", tag: "Sustainable swapping platform", image: "media/projects/greenswap.png", hue: ["#5d7a4f", "#a9c28b"],
-      desc: "Placeholder description: a platform that helps people swap, reuse and give away items instead of throwing them out.",
+      id: "greenswap", title: "GreenSwap", tag: "AI shopping research agent (in progress)", image: "media/projects/greenswap.png", hue: ["#5d7a4f", "#a9c28b"],
+      desc: "An agent that finds sustainable alternatives to products you already buy. It decides which factors matter for each product, searches live shopping results, and labels every claim by how well it is supported.",
       stats: [],
       points: [
-        "<i>Placeholder: describe the main feature, e.g. listing items and finding nearby swaps.</i>",
-        "<i>Placeholder: add technical details and any numbers worth proving.</i>"
+        "<b>Plans its own searches</b> and works out the relevant environmental factors for each product.",
+        "<b>Claim labels:</b> marks each claim as seller-stated, supported, conflicting or unverified.",
+        "<b>Guardrails</b> check product type and suitability, and it falls back between Gemini and Groq when one API fails.",
+        "Covered by <b>Pytest</b> regression tests."
       ],
-      tech: ["React", "JavaScript"], links: []
+      tech: ["React", "TypeScript", "Tailwind CSS", "Python", "FastAPI"], extraTech: ["Gemini", "Groq", "SerpApi"],
+      links: [
+        { label: "GitHub", url: "https://github.com/sahithi-kanjarla/GreenSwap.git" }
+      ]
     },
     {
-      id: "videomind", title: "Videomind", tag: "RAG application", image: null, hue: ["#7f9d6a", "#c9d6a3"],
-      desc: "A retrieval-augmented generation (RAG) project.",
-      stats: [], points: ["<i>Add details: what it retrieves from, how answers are grounded, and results.</i>"],
-      tech: ["Python"], links: []
-    },
-    {
-      id: "nutrisense", title: "NutriSense", tag: "AI-powered nutrition & digital pantry", image: "media/projects/nutrisense.png", hue: ["#d98b4a", "#f2c78f"],
-      desc: "A full-stack nutrition app that combines pantry management, meal tracking, personalized food suggestions and AI-powered meal planning.",
+      id: "videomind", title: "Videomind", tag: "AI voice and video assistant", image: null, hue: ["#7f9d6a", "#c9d6a3"],
+      desc: "Ask questions about a YouTube video, an MP4 or an MP3 and get answers with timestamps. It also handles Indian-language audio.",
       stats: [],
       points: [
-        "<b>Smart pantry:</b> track quantities and expiry dates; scan packaged-food labels with AI, with validation and user confirmation before saving.",
-        "<b>Nutrition tracking:</b> analyze meals from text or photos, calculate calories and macros, and review detected foods before logging.",
-        "<b>Meal planning:</b> pantry-based diet balancing, allergy-aware recipes, weekly plans and automatic grocery lists.",
-        "<b>Safety-first AI:</b> code-level checks for allergies, dietary restrictions and harmful advice, with fallback handling for unsafe outputs.",
-        "<b>Reliable calculations:</b> known foods computed from ingredient quantities; AI estimates validated; missing nutrients kept distinct from zero."
+        "<b>One pipeline</b> handles all three input types.",
+        "Uses <b>YouTube transcripts</b> when they exist, and transcribes audio with <b>Whisper</b> or <b>Sarvam AI</b> otherwise.",
+        "Answers come from <b>RAG over ChromaDB</b>, with timestamp-aware retrieval and follow-up questions."
       ],
-      tech: ["JavaScript", "Node.js", "React", "TypeScript", "Tailwind CSS", "SQLite", "Docker"],
-      extraTech: ["Gemini API", "Groq API"], links: []
+      tech: ["Python", "FastAPI"], extraTech: ["LangChain", "ChromaDB", "Whisper", "Sarvam AI", "Gemini"],
+      links: [
+        { label: "GitHub", url: "https://github.com/sahithi-kanjarla/Video_mind.git" }
+      ]
+    },
+    {
+      id: "nutrisense", title: "NutriSense", tag: "AI pantry and nutrition platform", image: "media/projects/nutrisense.png", hue: ["#d98b4a", "#f2c78f"],
+      desc: "Track meals, nutrition, pantry inventory and health goals. Gemini recommends meals from the ingredients you already have, with culturally relevant nutrition insights.",
+      stats: [],
+      points: [
+        "Tracks <b>meals, nutrition, pantry inventory</b> and health goals in one place.",
+        "<b>Gemini</b> recommends meals from the ingredients you already have.",
+        "Gives <b>culturally relevant</b> nutrition insights."
+      ],
+      tech: ["React", "Supabase"], extraTech: ["Gemini API", "PostgreSQL"],
+      links: [
+        { label: "GitHub", url: "https://github.com/sahithi-kanjarla/nutrisense2.git" }
+      ]
     },
     {
       id: "visionvoice", title: "VisionVoice AI", tag: "Assistive computer vision", image: "media/projects/visionvoice.png", hue: ["#5d7a4f", "#a9c28b"],
@@ -238,12 +257,17 @@ window.DATA = {
       tech: [], extraTech: ["Power BI"], links: []
     },
     {
-      id: "smart-cane", title: "Smart Cane Stick", tag: "IoT",
+      id: "smart-cane", title: "Smart Cane Stick", tag: "Obstacle-detecting walking stick (IoT)",
       video: "media/videos/smart-cane.mp4", loop: "media/videos/smart-cane-loop.mp4", poster: "media/videos/smart-cane.jpg",
-      desc: "An IoT walking-stick project that senses obstacles and alerts the user.",
+      desc: "An assistive walking stick that warns the user about obstacles ahead. An ultrasonic sensor measures the distance to what's in front, and an Arduino Uno sounds a buzzer when something gets close.",
       stats: [],
-      points: ["Built with an <b>ultrasonic sensor</b>, a <b>buzzer</b> and an <b>Arduino Uno</b>."],
-      tech: [], extraTech: ["Arduino Uno", "Ultrasonic sensor", "Buzzer"], links: []
+      points: [
+        "An <b>ultrasonic sensor</b> measures the distance to what's in front of the user.",
+        "An <b>Arduino Uno</b> sounds a <b>buzzer</b> when something gets close.",
+        "<b>Area:</b> IoT, embedded systems, assistive technology."
+      ],
+      tech: [], extraTech: ["Arduino Uno", "Ultrasonic sensor", "Buzzer"],
+      links: []
     }
     // {
     //   id: "origami-studio", title: "Origami Studio", tag: "Experimental · 3D paper-folding engine", experimental: true, image: "media/projects/origami-studio.png",
