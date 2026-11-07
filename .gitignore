@@ -1,0 +1,5 @@
+node_modules/
+.playwright-mcp/
+*.bak*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sahithi Kanjarla · Portfolio</title>
+  <meta name="description" content="Sahithi Kanjarla: AI and full-stack engineer. Projects, experience and leadership, backed by numbers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Patrick+Hand&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="icon" href="media/img/profile.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="media/games/style.css">
+</head>
+<body>
+  <nav class="index" aria-label="Page index">
+    <h6>INDEX</h6>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#leadership">Leadership</a>
+    <a href="#skills">Skills</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#fun">Fun mode</a>
+    <a href="#education">Education</a>
+  </nav>
+
+  <button class="mnav-btn" id="mnav-btn" type="button" aria-label="Open sections menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+  <nav class="mnav" id="mnav" aria-label="Sections" hidden>
+    <h6>JUMP TO</h6>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#leadership">Leadership</a>
+    <a href="#skills">Skills</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#fun">Fun mode</a>
+    <a href="#education">Education</a>
+  </nav>
+
+  <main class="shell">
+    <div id="home">
+    <div class="banner"><img src="media/img/banner.jpg" alt="Illustration of a person coding under a tree by a lake at sunset"><canvas id="leaves" aria-hidden="true"></canvas></div>
+
+    <header class="hero" id="top">
+      <div class="hero-top">
+        <img class="avatar" src="media/img/profile.png" alt="Sahithi Kanjarla">
+        <div>
+          <h1 id="h-name"></h1>
+          <p class="sub" id="h-sub"></p>
+        </div>
+      </div>
+      <p class="lede">I build agentic AI systems and full-stack products, and test them until the numbers hold up.</p>
+      <ul>
+        <li><b>Analyst Studio:</b> an agentic AI analyst that turns messy sales data into validated insights and interactive reports, lifted from <b>5/12 to 12/12</b> on its benchmark and guarded by <b>419 automated tests</b>.</li>
+        <li><b>AI Intern, Nu10 Technologies:</b> document quality engine across <b>43 document types</b> at <b>97% extraction accuracy</b>.</li>
+        <li><b>Founding Lead, Google Developer Groups on Campus IFHE:</b> grew the chapter to <b>100+ active members</b>.</li>
+      </ul>
+      <div class="socials" id="socials"></div>
+    </header>
+
+
+    <section id="projects">
+      <h2 class="sec-title rule">Projects</h2>
+      <div class="pgrid" id="pgrid"></div>
+      <div class="more-wrap"><button class="more-btn" id="more-btn">More projects →</button></div>
+    </section>
+
+    <section id="experience">
+      <h2 class="sec-title rule">Experience</h2>
+      <div id="exp-list"></div>
+    </section>
+
+    <section id="leadership">
+      <h2 class="sec-title rule">Leadership &amp; Communities <small>click a card to open</small></h2>
+      <div class="marquee"><div class="track" id="ltrack"></div></div>
+    </section>
+
+    <section id="skills">
+      <h2 class="sec-title rule">Skills</h2>
+      <div class="skills" id="skills-list"></div>
+    </section>
+
+    <section id="achievements">
+      <h2 class="sec-title rule">Achievements &amp; Certifications</h2>
+      <div class="ach" id="ach"></div>
+      <div class="certs"><h4>Certifications</h4><ul id="certs"></ul></div>
+    </section>
+
+    <section id="fun">
+      <h2 class="sec-title rule">Fun mode</h2>
+      <div class="fun-wrap">
+        <div class="fcard" id="fun-card"></div>
+        <div class="more-wrap"><a class="vall" href="#/fun">View All <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2 class="sec-title rule">Education</h2>
+      <div class="edu" id="edu"></div>
+    </section>
+
+    <footer class="rule"><span id="foot"></span><a href="#top">Back to top ↑</a></footer>
+    </div>
+    <div id="page" hidden></div>
+  </main>
+
+  <!-- layers -->
+  <div class="layer" id="bb-layer" role="dialog" aria-modal="true" aria-label="3D basketball"></div>
+  <div class="layer lb" id="lb-layer" role="dialog" aria-modal="true" aria-label="Image viewer"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/leaves.js"></script>
+  <script src="js/game.js"></script>
+  <script src="media/games/games.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
