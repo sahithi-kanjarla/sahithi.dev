@@ -359,17 +359,24 @@ desc: "An AI agent in development that helps users find sustainable alternatives
       mono: "GDG", logo: "media/leadership/gdg-logo.png", image: "media/leadership/gdg.jpg",
       blurb: "Built the chapter from scratch.",
       text: [
-        "Built the Google Developer Groups on Campus chapter at ICFAI Foundation for Higher Education <b>from scratch</b>.",
-        "Organized technical events and study jams that grew community engagement to <b>100+ active members</b>.",
-        "Recognised with a Certificate of Acknowledgement for serving as Lead Organizer for the 2024 – 2025 academic year."
-      ]
+    "Founded the <b>Google Developer Groups on Campus</b> chapter at ICFAI Foundation for Higher Education and built its founding core team of <b>7 members</b>.",
+    "Grew the community to <b>70+ members</b> by organizing technical events, fun tech activities and <b>study jams</b> .",
+    "Led the chapter's activities throughout the <b>2024–2025 academic year</b>."
+  ]
     },
     {
-      id: "wtm", title: "Google Women Techmakers", role: "Event Volunteer", time: "",
-      mono: "WTM", logo: "media/leadership/wtm-logo.png", image: "media/leadership/wtm.jpg",
-      blurb: "Event management volunteer.",
-      text: ["Volunteered at a Google Women Techmakers event, supporting <b>event management</b> and on-ground coordination."]
-    },
+  id: "wtm",
+  title: "Google Women Techmakers",
+  role: "Event Volunteer",
+  time: "",
+  mono: "WTM",
+  logo: "media/leadership/wtm-logo.png",
+  image: "media/leadership/wtm.jpg",
+  blurb: "Supported event management and attendee coordination.",
+  text: [
+    "Volunteered at a <b>Google Women Techmakers</b> event, supporting event management, pre-event registrations, attendee tracking and on-ground coordination."
+  ]
+},
     {
       id: "gai", title: "Global AI Secunderabad", role: "Events & Track Host", time: "",
       mono: "GAI", logo: "media/leadership/global-ai-logo.png", image: "media/leadership/global-ai.jpg",
