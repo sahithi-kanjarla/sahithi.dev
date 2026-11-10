@@ -80,18 +80,19 @@ window.DATA = {
     {
       id: "analyst-studio", title: "Analyst Studio", tag: "AI data analyst for small vendors",
       video: "media/videos/analyst-studio.mp4", loop: "media/videos/analyst-studio-loop.mp4", poster: "media/videos/analyst-studio.jpg",
-      desc: "Small vendors often spend hours turning sales files into answers. Analyst Studio does that work in minutes: upload your files and it links them, cleans them, runs exploratory data analysis, and returns a report, a dashboard and insights in separate tabs.",
+      desc: "Turn raw datasets into clear insights. Upload your files and Analyst Studio connects them, cleans the data, performs exploratory analysis, and generates reports, interactive dashboards, and actionable recommendations.",
       stats: [
         { n: "~90%", l: "less analysis time" },
         { n: "&lt;5 min", l: "for a full run" },
         { n: "14", l: "stage LangGraph pipeline" },
-        { n: "8", l: "linked files joined automatically" }
+        { n: "8", l: "files supported per analysis" }
       ],
       points: [
-        "<b>Trust by design:</b> the AI never touches the raw data. A 14-stage LangGraph pipeline plans the analysis, and code does every calculation.",
-        "<b>Critic step</b> checks the results before they reach you. Every key figure in the demo report matched an independent calculation.",
-        "<b>Lens, an AI agent,</b> lets you ask plain-language questions about any tab. It joins up to 8 linked files automatically.",
-        "<b>Transparent cleaning:</b> every cleaning change is logged in plain language."
+        "<b>Trust by design:</b> The AI never receives raw data rows. A 14-stage LangGraph pipeline orchestrates the analysis, while code handles every calculation.",
+  "<b>Critic step:</b> Challenges analytical findings before they reach the user. Every key figure in the demo report was independently verified.",
+  "<b>Lens, an AI analysis assistant:</b> Lets users ask questions about completed analyses in plain language, explore findings, and interact with dashboard and report views.",
+  "<b>Automatic data integration:</b> Discovers relationships across up to 8 uploaded files and combines related data for analysis.",
+  "<b>Transparent cleaning:</b> Every data-cleaning change is logged and explained in plain language."
       ],
       tech: ["Python", "FastAPI", "LangGraph", "React", "TypeScript"], extraTech: ["DuckDB"],
       links: [
@@ -102,17 +103,17 @@ window.DATA = {
     {
       id: "tribunal", title: "Tribunal", tag: "Multi-agent LLM debate system",
       video: "media/videos/tribunal.mp4", loop: "media/videos/tribunal-loop.mp4", poster: "media/videos/tribunal.jpg",
-      desc: "Gemini, Groq and Mistral agents answer each question independently, critique each other anonymously, and a judge agent gives the verdict. Built from scratch without an agent framework.",
+      desc: "A multi-agent AI debate system for comparing answers from different models. Three models from Gemini, Groq and Mistral answer independently, critique each other's responses anonymously, and a judge delivers the final verdict.",
       stats: [
         { n: "85%", l: "on 60 held-out MMLU-Pro questions" },
         { n: "63–83%", l: "single-model range" },
         { n: "77%", l: "majority vote" }
       ],
       points: [
-        "<b>Beat every baseline:</b> scored <b>85%</b> on 60 held-out MMLU-Pro questions, ahead of every single model (63% to 83%) and a majority vote (77%).",
-        "<b>Rigorous evaluation:</b> the test set was frozen and the comparison declared in advance. A guard blocks any run if the prompts or config change.",
-        "<b>Built from scratch:</b> independent answers, anonymous critiques and a judge, with no agent framework.",
-        "<b>Production setup:</b> deployed with Docker on Render, with CI and rate limits."
+        "<b>Evaluation:</b> Scored 85% on 60 held-out MMLU-Pro questions, compared with 77% for majority voting and 63–83% across individual models.",
+    "<b>Custom orchestration:</b> Used Python asyncio to coordinate parallel answers, anonymous critique rounds, revisions, and the final judge.",
+    "<b>Live debate:</b> Users can follow the discussion, inspect disagreements, see answer changes, and replay completed debates."
+  
       ],
       tech: ["Python", "FastAPI", "React", "TypeScript", "Docker"], extraTech: ["asyncio", "Gemini", "Groq", "Mistral"],
       links: [
@@ -122,17 +123,16 @@ window.DATA = {
     },
     {
       id: "safewrite-mcp", title: "safewrite-mcp", tag: "Safety guard for AI agents that change databases", image: "media/projects/safewrite-mcp.gif", hue: ["#5d7a4f", "#a9c28b"],
-      desc: "AI agents with database write access can do real damage. safewrite-mcp sits between the agent and the database: it shows what a change will actually do before it runs, asks a human before risky changes, blocks dangerous ones, and can undo the last change.",
+      desc: "What happens when an AI agent accidentally deletes a thousand customer records? SafeWrite MCP adds a safety layer to AI-driven database operations, previewing changes before execution and putting approval, blocking, and undo controls in place.",
       stats: [
-        { n: "72/72", l: "dangerous statements stopped without approval" },
-        { n: "Byte-exact", l: "undo restores the database" }
-      ],
+  { n: "Byte-exact", l: "database restoration on undo" }
+],
       points: [
-        "Tested on <b>72 dangerous SQL statements</b>, including missing WHERE clauses, hidden cascades and stacked commands. None ran without a human's approval.",
-        "<b>Undo restores the database exactly, byte for byte.</b>",
-        "Works with <b>Claude Code</b> and <b>VS Code Copilot</b>.",
-        "<b>Published on PyPI.</b>"
-      ],
+  "<b>Impact preview:</b> Shows affected rows and cascading changes before a database write is executed.",
+  "<b>Risk-based controls:</b> Routine writes run automatically, risky ones require approval, and prohibited operations are blocked by default.",
+  "<b>Recovery:</b> Supports undo with byte-exact database restoration and maintains an audit log.",
+  "<b>MCP integration:</b> Connects AI agents to databases through the Model Context Protocol."
+],
       tech: ["Python", "SQLite", "GitHub Actions"], extraTech: ["MCP", "sqlglot", "pytest", "PyPI"],
       links: [
         { label: "GitHub", url: "https://github.com/sahithi-kanjarla/Safewrite_mcp.git" }
@@ -144,15 +144,13 @@ window.DATA = {
       desc: "An interactive web app that brings your hand-drawn stick figures to life using webcam-based pose tracking, with real-time multiplayer dance parties.",
       stats: [
         { n: "12", l: "players per room" },
-        { n: "0 video", l: "streamed: only compact pose data" }
+        { n: "100%", l: "character-based interaction" }
       ],
       points: [
-        "<b>Draw-to-animate:</b> auto-rigging detects the head, body and limbs in a drawing, with manual joint correction.",
-        "<b>Real-time pose tracking:</b> MediaPipe BlazePose animates custom drawings from webcam movement, with smoothed motion and proportion-preserving bone rotation.",
-        "<b>Multiplayer rooms:</b> a dependency-free WebSocket server with synchronized movement and host-controlled party settings.",
-        "<b>Synchronized music:</b> shared playback state and clock-offset correction keep everyone aligned, even when joining mid-song.",
-        "<b>Privacy-conscious:</b> tracking runs in the browser; added message validation, rate limiting and reconnect support."
-      ],
+    "<b>Draw-to-animate:</b> Automatically rigs hand-drawn characters into skeletons, with manual joint correction.",
+    "<b>Pose-driven multiplayer:</b> Uses MediaPipe BlazePose to animate custom drawings and synchronizes up to 12 players through a custom WebSocket server.",
+    "<b>Synchronized music:</b> Keeps playback aligned across players using shared music state and clock-offset correction, including for late joiners."
+  ],
       tech: ["React", "TypeScript", "JavaScript", "Vite", "Node.js", "Docker"],
       extraTech: ["HTML5 Canvas", "MediaPipe", "WebSockets", "Web Audio API", "Render"],
       links: [
@@ -165,110 +163,182 @@ window.DATA = {
     {
       id: "chemical-visualizer", title: "Chemical Parameter Visualizer", tag: "Full-stack web app",
       video: "media/videos/chemical-visualizer.mp4", loop: "media/videos/chemical-visualizer-loop.mp4", poster: "media/videos/chemical-visualizer.jpg",
-      desc: "A React web app with account sign-in for visualizing chemical equipment parameters.",
+desc: "A chemical equipment analysis application with both web and desktop interfaces. Upload engineering CSV datasets to explore flowrate, pressure and temperature parameters, view equipment-wise statistics, and generate PDF reports.",
       stats: [],
       points: [
-        "Secure sign-in flow in front of the visualizer dashboard.",
-        "<i>Add more detail here: what data it ingests, which charts it draws, and any numbers worth proving.</i>"
-      ],
-      tech: ["React", "JavaScript", "CSS"],
-      links: []
+  "<b>Dual applications:</b> Developed web and desktop versions that share a Django REST API and SQLite database.",
+  "<b>Equipment analysis:</b> Uses Pandas to calculate statistical summaries and equipment-wise metrics, with interactive charts for flowrate, pressure and temperature.",
+  "<b>Authentication and reports:</b> Implemented JWT-based sign-in, user-specific dataset management, upload history, and downloadable PDF reports."
+],
+      tech: ["React", "JavaScript", "Python", "Django", "SQLite"],
+extraTech: ["PyQt5", "Pandas", "Chart.js", "Matplotlib", "JWT"],
+
+links: [
+  {
+    label: "GitHub",
+    url: "https://github.com/sahithi-kanjarla/Chemical-Equipment-Parameter-Visualizer.git"
+  }
+]
     },
     {
       id: "hemolink", title: "HemoLink", tag: "Group project · Blood donation platform", image: "media/projects/hemolink.png",
-      desc: "A cloud-based blood donation management platform with role-based dashboards, built on a serverless AWS architecture.",
-      stats: [],
-      points: [
-        "Designed an <b>end-to-end serverless architecture</b> integrating AWS Lambda, DynamoDB and Cognito.",
-        "Implemented a <b>donor-patient matching workflow</b> using Lambda for automated processing, DynamoDB for data storage and Cognito for secure authentication."
-      ],
+      desc: "A cloud-based blood donation platform that brings patients, donors, and volunteers together through role-based dashboards and a serverless AWS backend.",
+
+  stats: [],
+
+  points: [
+    "Designed an <b>AWS serverless architecture</b> integrating Lambda, DynamoDB, and Cognito.",
+    "<b>Role-based coordination:</b> Developed workflows to coordinate patients, donors, and volunteers through dedicated dashboards.",
+    "<b>Authentication and data management:</b> Used Amazon Cognito for authentication and DynamoDB for storing platform data."
+  ],
       tech: ["React.js", "AWS"], extraTech: ["AWS Lambda", "DynamoDB", "Amazon Cognito"], links: []
     },
     {
       // TODO: drop the screenshot at media/projects/greenswap.png (a green placeholder shows until then)
       id: "greenswap", title: "GreenSwap", tag: "AI shopping research agent (in progress)", image: "media/projects/greenswap.png", hue: ["#5d7a4f", "#a9c28b"],
-      desc: "An agent that finds sustainable alternatives to products you already buy. It decides which factors matter for each product, searches live shopping results, and labels every claim by how well it is supported.",
+desc: "An AI agent in development that helps users find sustainable alternatives to everyday products by searching shopping results and evaluating environmental claims against available evidence.",
       stats: [],
       points: [
-        "<b>Plans its own searches</b> and works out the relevant environmental factors for each product.",
-        "<b>Claim labels:</b> marks each claim as seller-stated, supported, conflicting or unverified.",
-        "<b>Guardrails</b> check product type and suitability, and it falls back between Gemini and Groq when one API fails.",
-        "Covered by <b>Pytest</b> regression tests."
-      ],
+  "<b>Adaptive search:</b> Identifies relevant environmental factors for a product and plans search strategies.",
+  "<b>Evidence-based evaluation:</b> Classifies product claims as seller-stated, supported, conflicting, or unverified.",
+  "<b>Product suitability:</b> Evaluates whether alternatives serve the same purpose as the original product.",
+  "<b>Model integration:</b> Uses Gemini and Groq with fallback handling."
+],
       tech: ["React", "TypeScript", "Tailwind CSS", "Python", "FastAPI"], extraTech: ["Gemini", "Groq", "SerpApi"],
       links: [
         { label: "GitHub", url: "https://github.com/sahithi-kanjarla/GreenSwap.git" }
       ]
     },
     {
-      id: "videomind", title: "Videomind", tag: "AI voice and video assistant", image: null, hue: ["#7f9d6a", "#c9d6a3"],
-      desc: "Ask questions about a YouTube video, an MP4 or an MP3 and get answers with timestamps. It also handles Indian-language audio.",
-      stats: [],
-      points: [
-        "<b>One pipeline</b> handles all three input types.",
-        "Uses <b>YouTube transcripts</b> when they exist, and transcribes audio with <b>Whisper</b> or <b>Sarvam AI</b> otherwise.",
-        "Answers come from <b>RAG over ChromaDB</b>, with timestamp-aware retrieval and follow-up questions."
-      ],
-      tech: ["Python", "FastAPI"], extraTech: ["LangChain", "ChromaDB", "Whisper", "Sarvam AI", "Gemini"],
-      links: [
-        { label: "GitHub", url: "https://github.com/sahithi-kanjarla/Video_mind.git" }
-      ]
-    },
+  id: "videomind",
+  title: "VideoMind",
+  tag: "Multilingual RAG Assistant",
+  image: null,
+  hue: ["#7f9d6a", "#c9d6a3"],
+
+  desc: "An AI assistant that lets users ask questions about video and audio content and get answers grounded in their transcripts, including across languages.",
+
+  stats: [],
+
+  points: [
+    "Built transcription workflows using <b>Whisper, Sarvam AI and YouTube Transcript API</b>.",
+    "Experimented with MiniLM, Sarvam-assisted translation and BGE-M3 before selecting <b>multilingual E5</b> for retrieval.",
+    "Implemented <b>RAG with ChromaDB and CrossEncoder reranking</b>.",
+    "Added <b>follow-up question understanding and query rewriting</b> using Groq, with Gemini for answer generation."
+  ],
+
+  tech: ["Python", "FastAPI"],
+  extraTech: ["ChromaDB", "Multilingual E5", "CrossEncoder", "Whisper", "Sarvam AI", "Gemini", "Groq"],
+
+  links: [
+    { label: "GitHub", url: "https://github.com/sahithi-kanjarla/Video_mind.git" }
+  ]
+},
     {
-      id: "nutrisense", title: "NutriSense", tag: "AI pantry and nutrition platform", image: "media/projects/nutrisense.png", hue: ["#d98b4a", "#f2c78f"],
-      desc: "Track meals, nutrition, pantry inventory and health goals. Gemini recommends meals from the ingredients you already have, with culturally relevant nutrition insights.",
-      stats: [],
-      points: [
-        "Tracks <b>meals, nutrition, pantry inventory</b> and health goals in one place.",
-        "<b>Gemini</b> recommends meals from the ingredients you already have.",
-        "Gives <b>culturally relevant</b> nutrition insights."
-      ],
-      tech: ["React", "Supabase"], extraTech: ["Gemini API", "PostgreSQL"],
-      links: [
-        { label: "GitHub", url: "https://github.com/sahithi-kanjarla/nutrisense2.git" }
-      ]
-    },
+  id: "nutrisense",
+  title: "NutriSense",
+  tag: "AI-Powered Pantry & Nutrition Platform",
+  image: "media/projects/nutrisense.png",
+  hue: ["#d98b4a", "#f2c78f"],
+  desc: "A digital pantry and nutrition platform that helps users manage ingredients, log meals, track nutritional intake and make informed food choices with AI-assisted recommendations.",
+  stats: [],
+  points: [
+    "Built a <b>digital pantry and meal tracker</b> to manage ingredients, meals and nutritional intake.",
+    "Integrated <b>Gemini AI</b> for meal recommendations based on available pantry ingredients.",
+    "Added <b>personalized nutrition insights and AI-assisted diet balancing</b> to support users' nutrition goals."
+  ],
+  tech: ["React", "TypeScript", "Supabase"],
+  extraTech: ["PostgreSQL", "Gemini API", "Tailwind CSS"],
+  links: [
+    { label: "GitHub", url: "https://github.com/sahithi-kanjarla/nutrisense2.git" }
+  ]
+},
     {
-      id: "visionvoice", title: "VisionVoice AI", tag: "Assistive computer vision", image: "media/projects/visionvoice.png", hue: ["#5d7a4f", "#a9c28b"],
-      desc: "An AI-powered assistive system that combines real-time object detection and scene understanding to generate audio-based environmental descriptions for visually impaired users.",
-      stats: [],
-      points: ["Integrated <b>YOLOv8</b>, <b>BLIP</b> and text-to-speech to identify surrounding objects, caption the scene and deliver natural audio assistance from visual input."],
-      tech: ["Python", "OpenCV"], extraTech: ["YOLOv8", "BLIP", "gTTS"], links: []
-    },
+  id: "visionvoice",
+  title: "VisionVoice AI",
+  tag: "Assistive Computer Vision",
+  image: "media/projects/visionvoice.png",
+  hue: ["#5d7a4f", "#a9c28b"],
+  desc: "An AI-powered assistive system that uses computer vision to understand surrounding scenes and provide audio descriptions for visually impaired users.",
+  stats: [],
+  points: [
+    "Integrated <b>YOLOv8</b> for object detection, <b>BLIP</b> for image captioning, and <b>gTTS</b> to convert scene descriptions into audio."
+  ],
+  tech: ["Python", "OpenCV"],
+  extraTech: ["YOLOv8", "BLIP", "gTTS"],
+  links: []
+},
     {
-      id: "retail-dashboard", title: "Retail Sales Performance Dashboard", tag: "Power BI", image: "media/projects/retail-dashboard.png", hue: ["#e0b35a", "#f6e3b0"],
-      desc: "An interactive Power BI dashboard analysing retail sales, profit, customer activity, product performance, payment methods and regional trends.",
-      stats: [],
-      points: ["Cleaned and transformed raw order data with <b>Power Query</b>, built dataset relationships, and created <b>DAX</b> metrics and interactive visuals to surface sales and profitability patterns."],
-      tech: [], extraTech: ["Power BI", "Power Query", "DAX"], links: []
-    },
-    {
-      id: "fashion-sales", title: "Fashion Store Sales Analysis", tag: "Excel PivotCharts", image: "media/projects/fashion-sales.png", hue: ["#c97b5a", "#f1c1a6"],
-      desc: "Analysis of annual fashion store sales to identify trends, customer purchasing patterns, regional performance, product categories and sales channels.",
-      stats: [],
-      points: ["Cleaned and explored the data with <b>PivotTables and PivotCharts</b> and built an interactive dashboard across customer demographics, order status and sales performance."],
-      tech: [], extraTech: ["Excel", "PivotTables"], links: []
-    },
-    {
-      id: "hr-analytics", title: "Employee Performance & Retention Analytics", tag: "Power BI", image: "media/projects/hr-analytics.png", hue: ["#6f8f8a", "#bcd3c6"],
-      desc: "HR analytics in Power BI covering employee attrition, performance, workforce demographics and retention.",
-      stats: [],
-      points: ["Built an interactive dashboard to explore factors associated with attrition and workforce trends, giving data-driven insight into performance and retention."],
-      tech: [], extraTech: ["Power BI"], links: []
-    },
-    {
-      id: "smart-cane", title: "Smart Cane Stick", tag: "Obstacle-detecting walking stick (IoT)",
-      video: "media/videos/smart-cane.mp4", loop: "media/videos/smart-cane-loop.mp4", poster: "media/videos/smart-cane.jpg",
-      desc: "An assistive walking stick that warns the user about obstacles ahead. An ultrasonic sensor measures the distance to what's in front, and an Arduino Uno sounds a buzzer when something gets close.",
-      stats: [],
-      points: [
-        "An <b>ultrasonic sensor</b> measures the distance to what's in front of the user.",
-        "An <b>Arduino Uno</b> sounds a <b>buzzer</b> when something gets close.",
-        "<b>Area:</b> IoT, embedded systems, assistive technology."
-      ],
-      tech: [], extraTech: ["Arduino Uno", "Ultrasonic sensor", "Buzzer"],
-      links: []
-    }
+  id: "retail-dashboard",
+  title: "Retail Sales Performance Dashboard",
+  tag: "Power BI",
+  image: "media/projects/retail-dashboard.png",
+  hue: ["#e0b35a", "#f6e3b0"],
+  desc: "An interactive dashboard exploring retail sales, profitability, customer activity, product performance, payment methods and regional trends.",
+  stats: [],
+  points: [
+    "Transformed raw order data using <b>Power Query</b>, established data relationships, and created <b>DAX measures</b> and interactive visuals to analyse sales and profitability."
+  ],
+  tech: ["Power BI"],
+  extraTech: ["Power Query", "DAX"],
+  links: [
+    { label: "GitHub", url: "https://github.com/sahithi-kanjarla/Retail_Sales_Performance_Dashboard.git" }
+  ]
+},
+{
+  id: "fashion-sales",
+  title: "Fashion Store Sales Analysis",
+  tag: "Excel Data Analysis",
+  image: "media/projects/fashion-sales.png",
+  hue: ["#c97b5a", "#f1c1a6"],
+  desc: "An Excel-based analysis of annual fashion store sales, exploring customer purchasing patterns, regional performance, product categories and sales channels.",
+  stats: [],
+  points: [
+    "Used <b>PivotTables and PivotCharts</b> to explore customer demographics, order status and sales trends, bringing the findings together in an interactive dashboard."
+  ],
+  tech: ["Excel"],
+  extraTech: ["PivotTables", "PivotCharts"],
+  links: [
+    { label: "GitHub", url: "https://github.com/sahithi-kanjarla/Fashion-store-excel-dashboard.git" }
+  ]
+},
+{
+  id: "hr-analytics",
+  title: "Employee Performance & Retention Analytics",
+  tag: "Power BI",
+  image: "media/projects/hr-analytics.png",
+  hue: ["#6f8f8a", "#bcd3c6"],
+  desc: "An HR analytics dashboard exploring employee attrition, workforce demographics, performance patterns and retention trends.",
+  stats: [],
+  points: [
+    "Built an interactive <b>Power BI dashboard</b> to examine attrition patterns, compare workforce segments and explore factors associated with employee retention."
+  ],
+  tech: ["Power BI"],
+  extraTech: [],
+  links: [
+    { label: "GitHub", url: "https://github.com/sahithi-kanjarla/HR-Analytics-Dashboard.git" }
+  ]
+},
+{
+  id: "smart-cane",
+  title: "Smart Cane Stick",
+  tag: "IoT & Assistive Technology",
+  video: "media/videos/smart-cane.mp4",
+  loop: "media/videos/smart-cane-loop.mp4",
+  poster: "media/videos/smart-cane.jpg",
+  desc: "An assistive walking stick that detects nearby obstacles using an ultrasonic sensor and alerts the user through an audible buzzer.",
+  stats: [],
+  points: [
+    "Used an <b>ultrasonic sensor</b> to measure the distance to nearby obstacles.",
+    "Programmed an <b>Arduino Uno</b> to trigger a buzzer when an obstacle comes within a set distance.",
+    "Built as an assistive technology project using embedded systems and sensor-based detection."
+  ],
+  tech: ["Arduino"],
+  extraTech: ["Ultrasonic Sensor", "Buzzer"],
+  links: [
+    { label: "GitHub", url: "https://github.com/sahithi-kanjarla/Smart-Cane-Stick.git" }
+  ]
+},
     // {
     //   id: "origami-studio", title: "Origami Studio", tag: "Experimental · 3D paper-folding engine", experimental: true, image: "media/projects/origami-studio.png",
     //   desc: "Type what you want to fold, pick a design, watch every fold in 3D, then follow the steps to make it. Built with zero dependencies and its own small 3D renderer on a canvas.",
