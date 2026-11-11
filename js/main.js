@@ -245,16 +245,15 @@
   function unmountGames() { unmounts.forEach(u => { try { u(); } catch (e) {} }); unmounts.clear(); }
 
   const funList = k => Array.from({ length: D.fun[k] }, (_, i) => `media/fun/${k}/${i + 1}.jpg`);
-  const ART = funList("art"), CRAFTS = funList("crafts"), COMM = funList("communities");
+  const ART = funList("art"), CRAFTS = funList("crafts");
 
   // home card, modelled on the reference's "Anime & Music" widget: a few examples, the rest under View All
   const poster = (src, label, list, i) => `<button class="poster" data-lb="${list}" data-i="${i}"><img src="${src}" alt="" loading="lazy"><span>${label}</span></button>`;
-  const SAMPLE = [[ART[0], "Sketch"], [ART[3], "Sketch"], [CRAFTS[0], "Craft"], [ART[6], "Sketch"], [COMM[0], "Event"], [ART[1], "Sketch"], [CRAFTS[2], "Craft"], [COMM[2], "Event"]];
+  const SAMPLE = [[ART[0], "Sketch"], [ART[3], "Sketch"], [CRAFTS[0], "Craft"], [ART[6], "Sketch"], [ART[2], "Sketch"], [ART[1], "Sketch"], [CRAFTS[2], "Craft"]];
   $("#fun-card").innerHTML = `
-    <div class="fc-head"><div><b>Beyond the code</b> <span class="sub">drawings, crafts &amp; community moments</span></div><span class="meta">${ART.length + CRAFTS.length + COMM.length} in all</span></div>
-    <div class="posters">${SAMPLE.map(([s, l], i) => poster(s, l, "sample", i)).join("")}</div>
-    <div class="fc-games" id="home-games"></div>`;
-  const LISTS = { art: ART, crafts: CRAFTS, communities: COMM, sample: SAMPLE.map(x => x[0]) };
+    <div class="fc-head"><div><b>Beyond the code</b> <span class="sub">drawings &amp; crafts</span></div><span class="meta">${ART.length + CRAFTS.length} in all</span></div>
+    <div class="posters">${SAMPLE.map(([s, l], i) => poster(s, l, "sample", i)).join("")}<div class="poster-game-slot" id="home-hoops"></div></div>`;
+  const LISTS = { art: ART, crafts: CRAFTS, sample: SAMPLE.map(x => x[0]) };
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-lb]");
     if (b) openLB(LISTS[b.dataset.lb], +b.dataset.i);
@@ -332,7 +331,7 @@
       </div>`;
   }
 
-  const FILTERS = [["all", "All"], ["art", "Art"], ["crafts", "Crafts"], ["communities", "Communities"], ["games", "Games"]];
+  const FILTERS = [["all", "All"], ["art", "Art"], ["crafts", "Crafts"], ["games", "Games"]];
   let galResize = null;
   addEventListener("resize", () => galResize && galResize());
   function funPage(filter) {
@@ -345,13 +344,13 @@
     const mk = (arr, k) => arr.map(src => ({ src, k }));
     if (filter === "games") body = `<div class="gstrip" id="gstrip"></div>`;
     else {
-      let items = filter === "all" ? interleave([mk(ART, "art"), mk(CRAFTS, "crafts"), mk(COMM, "communities")]) : mk(LISTS[filter], filter);
+      let items = filter === "all" ? interleave([mk(ART, "art"), mk(CRAFTS, "crafts")]) : mk(LISTS[filter], filter);
       list = items.map(it => it.src);
       items = items.map((it, i) => ({ ...it, i }));
       if (filter === "all") {
         // one game per third of the grid, so they sit between pictures and never together
         const n = items.length;
-        ["bugrun", "snake", "hoops"].sort(() => Math.random() - .5).forEach((g, k) =>
+        ["snake", "bugrun", "hoops"].forEach((g, k) =>
           items.splice(Math.round(n * (k * 2 + 1) / 6) + k + Math.floor(Math.random() * 5) - 2, 0, { game: g }));
       }
       body = `<div class="gal ordered">${items.map(cell).join("")}</div>`;
@@ -427,7 +426,7 @@
   let homeGamesMounted = false;
   function mountHomeGames() {
     unmountGames();
-    mountGames($("#home-games"), { wide: true });
+    mountGames($("#home-hoops"), { only: "hoops", compact: true });
   }
   mountHomeGames();
   route();

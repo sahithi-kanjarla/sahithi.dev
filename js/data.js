@@ -434,7 +434,7 @@ desc: "An AI agent in development that helps users find sustainable alternatives
   ],
 
   /* Fun mode galleries: files are media/fun/<folder>/1.jpg, 2.jpg, … */
-  fun: { art: 21, crafts: 6, communities: 15 },
+  fun: { art: 21, crafts: 6 },
 
   /* Tech name → local icon file (media/icons/<file>.svg). No match = text chip. */
   icons: {

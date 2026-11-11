@@ -11,6 +11,7 @@ type Opts = {
   tilts?: number[];
   only?: GameId | "hoops";   // show just this game
   wide?: boolean;  // horizontal widget instead of a tile grid
+  compact?: boolean; // poster-sized tile for the fun-mode overview
 };
 
 // The 3D basketball lives in the portfolio itself, so it gets its own tile in the same style.
@@ -64,7 +65,33 @@ function BasketCompact({ onOpen }: { onOpen: () => void }) {
   );
 }
 
-function Tiles({ onBasketball, onNavigate, tilts = [-1.6, 1.2, -0.8], only, wide }: Opts) {
+function BasketMini({ onOpen }: { onOpen: () => void }) {
+  return (
+    <button type="button" aria-label="Shoot 3D basketball" onClick={onOpen} className="poster-game block w-full text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-900">
+      <span className="poster-game-cover block" style={{ background: "#f6e6c8" }}>
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <rect width="200" height="200" fill="#f6e6c8" /><rect y="150" width="200" height="50" fill="#d9a066" />
+          <rect x="62" y="22" width="76" height="46" fill="#fff" stroke={INK} strokeWidth="3" /><ellipse cx="100" cy="72" rx="20" ry="5" fill="none" stroke="#e8672c" strokeWidth="4" />
+          <circle cx="100" cy="146" r="26" fill="#e8672c" stroke={INK} strokeWidth="3" /><path d="M74 146 H126 M100 120 V172" fill="none" stroke={INK} strokeWidth="2.6" />
+          <text x="100" y="190" textAnchor="middle" fontFamily="Silkscreen, VT323, monospace" fontSize="19" fill={INK}>HOOPS</text>
+        </svg>
+      </span>
+      <span className="poster-game-label">Game</span>
+    </button>
+  );
+}
+
+function MiniGameTile({ id, onOpen }: { id: GameId; onOpen: (el: HTMLElement) => void }) {
+  const game = GAMES.find((g) => g.id === id)!;
+  return (
+    <button type="button" aria-label={`Play ${game.title}`} onClick={(e) => onOpen(e.currentTarget)} className="poster-game block w-full text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-900">
+      <span className="poster-game-cover block" style={{ background: id === "bugrun" ? "#7fb8ec" : "#c6d8a4" }}><Cover id={id} /></span>
+      <span className="poster-game-label">{id === "bugrun" ? "Bug Run" : game.title}</span>
+    </button>
+  );
+}
+
+function Tiles({ onBasketball, onNavigate, tilts = [-1.6, 1.2, -0.8], only, wide, compact }: Opts) {
   const [open, setOpen] = useState<GameId | null>(null);
   const opener = useRef<HTMLElement | null>(null);
   const ready = GAMES.filter((g) => g.ready);
@@ -74,6 +101,10 @@ function Tiles({ onBasketball, onNavigate, tilts = [-1.6, 1.2, -0.8], only, wide
     opener.current?.focus({ preventScroll: true });
   };
   const openGame = (id: GameId) => (el: HTMLElement) => { opener.current = el; setOpen(id); };
+  if (compact && only) {
+    if (only === "hoops") return <BasketMini onOpen={onBasketball} />;
+    return <MiniGameTile id={only} onOpen={openGame(only)} />;
+  }
   if (only && !wide) {
     if (only === "hoops") return <BasketTile tilt={-0.8} onOpen={onBasketball} />;
     return (
