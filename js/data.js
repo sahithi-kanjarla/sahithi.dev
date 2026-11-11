@@ -374,7 +374,7 @@ desc: "An AI agent in development that helps users find sustainable alternatives
   image: "media/leadership/wtm.jpg",
   blurb: "Supported event management and attendee coordination.",
   text: [
-    "Volunteered at a <b>Google Women Techmakers</b> event, supporting event management, pre-event registrations, attendee tracking and on-ground coordination."
+    "Volunteered at a <b>Google Women Techmakers</b> event, helping with event coordination, registrations, on-ground arrangements and conducting icebreaker activities."
   ]
 },
     {
@@ -400,13 +400,32 @@ desc: "An AI agent in development that helps users find sustainable alternatives
     { t: "NASSCOM Silver Certification · Data Processing & Visualization", url: "https://drive.google.com/file/d/1ReQBl5bIKbxuLjEpf4fD7gOrmBjxXTto/view?usp=sharing" }
   ],
 
-  skills: [
-    { g: "Languages", items: ["Python", "Java", "SQL", "JavaScript", "HTML", "CSS"] },
-    { g: "Software development", items: ["React.js", "Django", "REST API", "Full-stack apps", "RAG"] },
-    { g: "Cloud & databases", items: ["AWS", "MySQL", "Supabase", "Chroma DB"] },
-    { g: "Tools", items: ["Git", "GitHub", "Power BI", "Excel", "Postman"] },
-    { g: "Core CS", items: ["DSA", "OOP", "DBMS", "Operating Systems", "Computer Networks", "SDLC"] }
-  ],
+ skills: [
+  {
+    g: "Programming Languages",
+    items: ["Python", "Java", "JavaScript", "SQL"]
+  },
+  {
+    g: "Frontend & Backend",
+    items: ["HTML", "CSS", "React.js", "Django", "FastAPI", "REST APIs"]
+  },
+  {
+    g: "Cloud & Databases",
+    items: ["AWS", "MySQL", "PostgreSQL", "Supabase"]
+  },
+  {
+    g: "Tools & Platforms",
+    items: ["Git", "GitHub", "Postman", "Power BI", "Excel"]
+  },
+  {
+    g: "Core CS",
+    items: ["DSA", "OOP", "DBMS", "Operating Systems", "Computer Networks"]
+  },
+  {
+    g: "AI & Machine Learning",
+    items: ["Generative AI", "LLMs", "RAG", "Agentic AI", "Prompt Engineering"]
+  }
+],
 
   education: [
     { n: "B.Tech, Computer Science & Engineering", logo: "media/logos/icfai-tech.png", mono: "IT", s: "ICFAI Tech, Hyderabad", t: "2022 – 2026", v: "8.74", u: "CGPA" },
