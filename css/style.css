@@ -16,7 +16,7 @@
   --serif: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
   --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono", ui-monospace, Consolas, monospace;
-  --col: 760px;
+  --col: 720px;
 }
 
 * { box-sizing: border-box; }
