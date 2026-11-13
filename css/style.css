@@ -186,7 +186,7 @@ section { position: relative; }
 .pin span { width: 24px; height: 24px; border-radius: 6px; border: 1px solid #e4e4e7; display: grid; place-items: center; color: #a1a1aa; background: transparent; }
 .pin svg { width: 13px; height: 13px; }
 .ppanel {
-  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 85%; height: 74%; z-index: 2;
+  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 88%; height: 80%; z-index: 2;
   border-radius: 10px 10px 0 0; border: 1px solid rgba(0,0,0,.06); border-bottom: 0; background: #fff;
   box-shadow: 0 -8px 30px rgba(0,0,0,.06); overflow: hidden;
 }
