@@ -36,6 +36,7 @@ window.DATA = {
       mono: "N10",
       logo: "media/logos/nu10.png",
       role: "AI Intern",
+      mode: "Online",
       time: "Jan 2026 – Jun 2026",
       points: [
         "Built a <b>Document Quality Engine</b> for an AI-powered document processing workflow, combining OCR and computer-vision metrics with Gemini VLM-based legibility assessment across <b>43 document types</b>.",
@@ -50,6 +51,7 @@ window.DATA = {
       mono: "OFM",
       logo: "media/logos/ordnance-factory.png",
       role: "Web Developer Intern",
+      mode: "Offline",
       time: "May 2026 – Jun 2026",
       points: [
         "Developed a <b>production dashboard</b> using PHP and MySQL to visualize production metrics and vehicle dispatch data.",
@@ -63,6 +65,7 @@ window.DATA = {
       mono: "CP",
       logo: "media/logos/codeplayers.png",
       role: "Software Development Intern",
+      mode: "Online",
       time: "May 2024 – Jul 2024",
       points: [
         "Contributed to <b>Infinity X</b>, an enterprise ERP product, developing features for sales orders, TMT registers and weighbridge management.",
@@ -444,6 +447,6 @@ desc: "An AI agent in development that helps users find sustainable alternatives
     "Node.js": "nodejs", "pandas": "pandas", "Vite": "vitejs", "MySQL": "mysql", "AWS": "aws",
     "Git": "git", "GitHub": "github", "GitHub Actions": "githubactions", "Postman": "postman",
     "PHP": "php", "Bootstrap": "bootstrap", "OpenCV": "opencv", "Arduino Uno": "arduino",
-    "Supabase": "supabase", "SQL": "mysql", "PyTorch": "pytorch"
+    "Supabase": "supabase", "SQL": "microsoftsqlserver", "Power BI": "powerbi", "PyTorch": "pytorch"
   }
 };

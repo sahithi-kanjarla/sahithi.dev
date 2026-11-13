@@ -68,6 +68,7 @@ section { position: relative; }
 .hero h1 { margin: 0; font-family: var(--serif); font-weight: 700; font-size: 26px; line-height: 1.15; letter-spacing: -.03em; }
 .hero .sub { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
 .lede { font-size: 15.5px; margin: 20px 0 10px; color: #3d3d3d; max-width: 62ch; }
+.lede span { display: block; margin-top: 10px; color: var(--muted); font-size: 13.5px; letter-spacing: .01em; }
 .hero ul { margin: 0 0 22px; padding: 0; list-style: none; color: #4a4938; }
 .hero li { position: relative; padding-left: 18px; margin: 6px 0; max-width: 70ch; }
 .hero li::before { content: ""; position: absolute; left: 3px; top: .72em; width: 5px; height: 5px; border-radius: 50%; background: #9a9a9a; }
@@ -149,7 +150,7 @@ section { position: relative; }
 .badge { font-size: 11.5px; font-weight: 500; padding: 0 7px; border-radius: 5px; background: #f1f1f1; color: #555; border: 1px solid #e6e6e6; }
 .role { color: var(--muted); margin: 0; font-size: 14.5px; }
 .exp-toggle {
-  margin-top: 6px; display: inline-flex; align-items: center; gap: 8px; padding: 4px 8px 4px 0;
+  display: none; margin-top: 7px; align-items: center; gap: 8px; padding: 4px 8px 4px 0;
   background: none; border: 0; font-weight: 500; color: var(--ink);
 }
 .exp-time { margin: 6px 0 0; font-weight: 500; color: var(--ink); }
@@ -503,6 +504,17 @@ a.pcard, a.lcard { text-decoration: none; color: inherit; }
 .verify { margin-left: 6px; font-size: 12.5px; font-weight: 500; color: var(--sage-d); text-decoration: none; border-bottom: 1px solid currentColor; white-space: nowrap; }
 .verify:hover { color: #111; }
 @media (max-width: 600px) {
+  .exp { padding: 15px 20px; gap: 12px; align-items: flex-start; }
+  .exp .logo { width: 46px; height: 34px; font-size: 12px; }
+  .exp h3 { font-size: 15px; gap: 6px; }
+  .exp .role, .exp .exp-time { font-size: 13px; }
+  .exp-toggle { display: inline-flex; font-size: 12.5px; }
+  .exp-body { display: none; }
+  .exp.mobile-open .exp-body { display: grid; grid-template-rows: 1fr; }
+  .exp-body ul { margin: 8px 0 10px; padding-left: 18px; font-size: 13px; }
+  .exp-body li { margin: 5px 0; padding-left: 2px; }
+  .exp .chips { gap: 5px; }
+  .exp .chip { font-size: 11px; padding: 2px 7px; }
   .mgrid { grid-template-columns: 1fr; gap: 30px; padding: 18px 18px 30px; }
   .mgrid .pframe { aspect-ratio: 1.35; padding: 12px 12px 0; }
   .mgrid .pmeta { align-items: flex-start; margin-top: 11px; }

@@ -143,9 +143,10 @@
     <article class="exp open" data-i="${i}">
       ${logo(e)}
       <div class="exp-main">
-        <h3>${e.company}</h3>
-        <p class="role">${e.role}</p>
+        <h3>${e.role}${e.mode ? ` <span class="badge">${e.mode}</span>` : ""}</h3>
+        <p class="role">${e.company}</p>
         <p class="exp-time">${e.time}</p>
+        <button class="exp-toggle" type="button" aria-expanded="false" aria-controls="exp-b${i}">Show details <span aria-hidden="true">↓</span></button>
         <div class="exp-body" id="exp-b${i}"><div>
           <ul>${e.points.map(p => `<li>${p}</li>`).join("")}</ul>
           ${chips(e.tech)}
@@ -153,6 +154,15 @@
         </div></div>
       </div>
     </article>`).join("");
+  $("#exp-list").addEventListener("click", e => {
+    const toggle = e.target.closest(".exp-toggle");
+    if (!toggle) return;
+    const article = toggle.closest(".exp");
+    const open = article.classList.toggle("mobile-open");
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.firstElementChild.textContent = open ? "↑" : "↓";
+    toggle.childNodes[0].textContent = open ? "Hide details " : "Show details ";
+  });
 
   /* ---------- projects (cards link to their own page) ---------- */
   const FEATURED = 4;
