@@ -69,6 +69,8 @@ section { position: relative; }
 .hero .sub { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
 .lede { font-size: 15.5px; margin: 20px 0 10px; color: #3d3d3d; max-width: 62ch; }
 .lede span { display: block; margin-top: 10px; color: var(--muted); font-size: 13.5px; letter-spacing: .01em; }
+.availability { display: flex; align-items: center; gap: 7px; margin: 13px 0 20px; color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .01em; }
+.availability > span { width: 7px; height: 7px; flex: none; border-radius: 50%; background: #4f9a45; box-shadow: 0 0 0 3px rgba(79,154,69,.12); }
 .hero ul { margin: 0 0 22px; padding: 0; list-style: none; color: #4a4938; }
 .hero li { position: relative; padding-left: 18px; margin: 6px 0; max-width: 70ch; }
 .hero li::before { content: ""; position: absolute; left: 3px; top: .72em; width: 5px; height: 5px; border-radius: 50%; background: #9a9a9a; }

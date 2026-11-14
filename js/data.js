@@ -7,7 +7,7 @@ window.DATA = {
     links: {
       github: "https://github.com/sahithi-kanjarla",
       linkedin: "https://www.linkedin.com/in/sahithi-kanjarla-569025289/",
-      resume: "media/resume.pdf",
+      resume: "https://drive.google.com/file/d/1fTAdwOz51cyY4eoqt8VzbML1drL_w7U1/view?usp=sharing",
       email: "sahithikanjarla4082@gmail.com"
     },
     // Shown in the LinkedIn hover card (LinkedIn has no public API). Leave a field "" to hide it.
