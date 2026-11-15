@@ -75,20 +75,24 @@
   (function visitorCounter() {
     const code = String(D.profile.goatcounter?.code || "").trim();
     const widget = $("#visitor-counter"), value = $("#visitor-count");
-    if (!widget || !value || !/^[a-z0-9-]+$/i.test(code)) return;
+    if (!widget || !value) return;
+    if (!/^[a-z0-9-]+$/i.test(code)) {
+      console.warn("[GoatCounter] Visitor counter disabled: missing or invalid site code.");
+      return;
+    }
     const endpoint = "https://" + code + ".goatcounter.com";
-    const currentPath = location.pathname || "/";
-    const paths = [...new Set([currentPath, currentPath.replace(/\/+$/, "") || "/", "/sahithi.dev", "/"])];
-    const readCount = (attempt = 0) => fetch(endpoint + "/counter/" + paths[Math.min(attempt, paths.length - 1)] + ".json", { cache: "no-store" })
-      .then(r => { if (!r.ok) throw new Error("Visitor count unavailable"); return r.json(); })
+    const countUrl = endpoint + "/counter/TOTAL.json";
+    fetch(countUrl, { cache: "no-store" })
+      .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(data => {
-        const count = String(data?.count || "").trim();
-        if (!/^\d[\d,]*$/.test(count)) throw new Error("Invalid visitor count");
+        const count = String(data?.count ?? "").trim();
+        if (!/^\d[\d,]*$/.test(count)) throw new Error("Invalid count response");
         value.textContent = count;
         widget.hidden = false;
       })
-      .catch(() => { if (attempt < paths.length - 1) setTimeout(() => readCount(attempt + 1), 3500); });
-    setTimeout(() => readCount(), 1500);
+      .catch(error => {
+        console.error("[GoatCounter] Could not load total visitor count:", countUrl, error);
+      });
   })();
   $("#foot").textContent = `© ${new Date().getFullYear()} ${D.profile.name}`;
   const GMAIL = to => `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent("Hello from your portfolio")}&body=${encodeURIComponent("Hi Sahithi,\n\nI saw your portfolio and wanted to reach out about ")}`;
