@@ -78,7 +78,7 @@
     if (!widget || !value || !/^[a-z0-9-]+$/i.test(code)) return;
     const endpoint = "https://" + code + ".goatcounter.com";
     const currentPath = location.pathname || "/";
-    const paths = [...new Set([currentPath, currentPath.replace(/\/+$/, "") || "/", "/sahithi.dev"])];
+    const paths = [...new Set([currentPath, currentPath.replace(/\/+$/, "") || "/", "/sahithi.dev", "/"])];
     const readCount = (attempt = 0) => fetch(endpoint + "/counter/" + paths[Math.min(attempt, paths.length - 1)] + ".json", { cache: "no-store" })
       .then(r => { if (!r.ok) throw new Error("Visitor count unavailable"); return r.json(); })
       .then(data => {
@@ -87,7 +87,7 @@
         value.textContent = count;
         widget.hidden = false;
       })
-      .catch(() => { if (attempt < 2) setTimeout(() => readCount(attempt + 1), 3500); });
+      .catch(() => { if (attempt < paths.length - 1) setTimeout(() => readCount(attempt + 1), 3500); });
     setTimeout(() => readCount(), 1500);
   })();
   $("#foot").textContent = `© ${new Date().getFullYear()} ${D.profile.name}`;
