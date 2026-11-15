@@ -77,7 +77,7 @@
     const widget = $("#visitor-counter"), value = $("#visitor-count");
     if (!widget || !value || !/^[a-z0-9-]+$/i.test(code)) return;
     const endpoint = "https://" + code + ".goatcounter.com";
-    fetch(endpoint + "/counter/" + (location.pathname || "/") + ".json", { cache: "no-store" })
+    const readCount = (attempt = 0) => fetch(endpoint + "/counter/" + (location.pathname || "/") + ".json", { cache: "no-store" })
       .then(r => { if (!r.ok) throw new Error("Visitor count unavailable"); return r.json(); })
       .then(data => {
         const count = String(data?.count || "").trim();
@@ -85,7 +85,8 @@
         value.textContent = count;
         widget.hidden = false;
       })
-      .catch(() => {});
+      .catch(() => { if (attempt < 2) setTimeout(() => readCount(attempt + 1), 3500); });
+    setTimeout(() => readCount(), 1500);
   })();
   $("#foot").textContent = `© ${new Date().getFullYear()} ${D.profile.name}`;
   const GMAIL = to => `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent("Hello from your portfolio")}&body=${encodeURIComponent("Hi Sahithi,\n\nI saw your portfolio and wanted to reach out about ")}`;
