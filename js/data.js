@@ -10,6 +10,9 @@ window.DATA = {
       resume: "https://drive.google.com/file/d/1fTAdwOz51cyY4eoqt8VzbML1drL_w7U1/view?usp=sharing",
       email: "sahithikanjarla4082@gmail.com"
     },
+    // Add the public GoatCounter site code here after creating the site.
+    // Example: { code: "your-site-code" }
+    goatcounter: { code: "sahithi-portfolio-count" },
     // Shown in the LinkedIn hover card (LinkedIn has no public API). Leave a field "" to hide it.
     linkedinCard: {
       headline: "CSE Graduate ’26 | GenAI · RAG · Python · AWS | Ex-AI Intern @ Nu10 | Founding Organizer, Google Developer Groups on Campus IFHE",
