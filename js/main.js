@@ -77,7 +77,9 @@
     const widget = $("#visitor-counter"), value = $("#visitor-count");
     if (!widget || !value || !/^[a-z0-9-]+$/i.test(code)) return;
     const endpoint = "https://" + code + ".goatcounter.com";
-    const readCount = (attempt = 0) => fetch(endpoint + "/counter/" + (location.pathname || "/") + ".json", { cache: "no-store" })
+    const currentPath = location.pathname || "/";
+    const paths = [...new Set([currentPath, currentPath.replace(/\/+$/, "") || "/"])];
+    const readCount = (attempt = 0) => fetch(endpoint + "/counter/" + paths[Math.min(attempt, paths.length - 1)] + ".json", { cache: "no-store" })
       .then(r => { if (!r.ok) throw new Error("Visitor count unavailable"); return r.json(); })
       .then(data => {
         const count = String(data?.count || "").trim();
