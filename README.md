@@ -1,6 +1,6 @@
 # Sahithi Kanjarla · Portfolio
 
-A static site: no build step is needed to run or deploy it.
+A static website: no build step is needed to run or deploy it.
 
 ## Run locally
 
