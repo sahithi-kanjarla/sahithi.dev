@@ -85,7 +85,7 @@ window.DATA = {
   projects: [
     {
       id: "analyst-studio", title: "Analyst Studio", tag: "AI data analyst for small vendors",
-      video: "media/videos/analyst-studio.mp4", loop: "media/videos/analyst-studio-loop.mp4", poster: "media/videos/analyst-studio.jpg",
+      video: "media/videos/analyst-studio-promo.mp4", loop: "media/videos/analyst-studio-promo-loop.mp4", poster: "media/videos/analyst-studio-promo.jpg",
       desc: "Turn raw datasets into clear insights. Upload your files and Analyst Studio connects them, cleans the data, performs exploratory analysis, and generates reports, interactive dashboards, and actionable recommendations.",
       stats: [
         { n: "~90%", l: "less analysis time" },
@@ -128,6 +128,26 @@ window.DATA = {
       ]
     },
     {
+      id: "trigger-atlas", title: "Trigger Atlas", tag: "Rain-insurance calculator",
+      image: "media/projects/trigger-atlas.jpg", hue: ["#3b6fb6", "#a7c4e8"],
+      desc: "A tool that works out who should be paid, and how much, when heavy rain floods an area. It uses real rainfall data and sample insurance policies, and is not connected to any payment system. I ran it over 20 years of Hyderabad rainfall to see who would have qualified and who would have been missed.",
+      stats: [
+        { n: "74%", l: "of heavy-rain days flooded one area but not the one next to it" },
+        { n: "20 yrs", l: "of real rainfall checked" },
+        { n: "18 → 7", l: "people missed, after my fairer rule" }
+      ],
+      points: [
+        "<b>Daily check:</b> Every morning it reads the official rainfall, checks each sample policy, and calculates who qualifies and the amount owed. Missing or bad data is flagged for review instead.",
+        "<b>Found a real gap:</b> Rain is very local, so one person's area can flood and not qualify while an area 5 km away does. This happened on most heavy-rain days.",
+        "<b>Tested a fairer rule:</b> Also counting very heavy rain in a neighbouring area cut the number of people missed from 18 to 7."
+      ],
+      tech: ["Python", "FastAPI", "React", "TypeScript", "Docker", "PostgreSQL"], extraTech: ["Apache Airflow", "MapLibre", "SQLAlchemy", "GitHub Actions", "pytest"],
+      links: [
+        { label: "Live demo", url: "https://trigger-atlas-ochre.vercel.app" },
+        { label: "GitHub", url: "https://github.com/sahithi-kanjarla/trigger-atlas" }
+      ]
+    },
+    {
       id: "safewrite-mcp", title: "safewrite-mcp", tag: "Safety guard for AI agents that change databases", image: "media/projects/safewrite-mcp.gif", hue: ["#5d7a4f", "#a9c28b"],
       desc: "What happens when an AI agent accidentally deletes a thousand customer records? SafeWrite MCP adds a safety layer to AI-driven database operations, previewing changes before execution and putting approval, blocking, and undo controls in place.",
       stats: [
@@ -144,6 +164,7 @@ window.DATA = {
         { label: "GitHub", url: "https://github.com/sahithi-kanjarla/Safewrite_mcp.git" }
       ]
     },
+    /* ---- More projects ---- */
     {
       id: "doodledance", title: "DoodleDance", tag: "Real-time multiplayer dance app",
       image: "media/projects/doodledance.png", hue: ["#e98f55", "#c9a24a"],
@@ -164,8 +185,6 @@ window.DATA = {
         { label: "Source", url: "https://github.com/sahithi-kanjarla/DoodleDance" }
       ]
     },
-
-    /* ---- More projects ---- */
     {
       id: "chemical-visualizer", title: "Chemical Parameter Visualizer", tag: "Full-stack web app",
       video: "media/videos/chemical-visualizer.mp4", loop: "media/videos/chemical-visualizer-loop.mp4", poster: "media/videos/chemical-visualizer.jpg",
