@@ -25,7 +25,7 @@ window.DATA = {
 
   /* Proof strip under the hero: number, label, where it comes from */
   proof: [
-    { n: "8.74", l: "CGPA", s: "B.Tech CSE, ICFAI Tech" },
+    { n: "8.86", l: "CGPA", s: "B.Tech CSE, ICFAI Tech" },
     { n: "97%", l: "extraction accuracy", s: "Nu10 pipeline" },
     { n: "43", l: "document types", s: "Document Quality Engine" },
     { n: "419", l: "automated tests", s: "Analyst Studio" },
@@ -453,7 +453,7 @@ desc: "An AI agent in development that helps users find sustainable alternatives
 ],
 
   education: [
-    { n: "B.Tech, Computer Science & Engineering", logo: "media/logos/icfai-tech.png", mono: "IT", s: "ICFAI Tech, Hyderabad", t: "2022 – 2026", v: "8.74", u: "CGPA" },
+    { n: "B.Tech, Computer Science & Engineering", logo: "media/logos/icfai-tech.png", mono: "IT", s: "ICFAI Tech, Hyderabad", t: "2022 – 2026", v: "8.86", u: "CGPA" },
     { n: "Intermediate (Class XII)", logo: "media/logos/sri-chaitanya.png", mono: "SC", s: "Sri Chaitanya Educational Institutions", t: "2020 – 2022", v: "97.6%", u: "" },
     { n: "Senior Secondary (Class X)", logo: "media/logos/kendriya-vidyalaya.png", mono: "KV", s: "Kendriya Vidyalaya", t: "2020", v: "91.4%", u: "" }
   ],
