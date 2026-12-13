@@ -620,3 +620,8 @@ a.pcard, a.lcard { text-decoration: none; color: inherit; }
 @media (min-width: 1100px) { .mnav { display: none !important; } }
 body.routed .mnav-btn, body.routed .mnav { display: none !important; }
 @media (prefers-reduced-motion: reduce) { .mnav { animation: none; } }
+
+/* ---------- dandelion meadow above the footer (js/meadow.js) ---------- */
+.meadow { position: relative; height: 150px; margin-top: 10px; }
+.meadow canvas { position: absolute; bottom: 0; left: 50%; width: 100vw; height: 330px; transform: translateX(-50%); pointer-events: none; z-index: 3; }
+@media (max-width: 760px) { .meadow { height: 118px; } .meadow canvas { height: 270px; } }
