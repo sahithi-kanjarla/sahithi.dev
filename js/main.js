@@ -94,7 +94,6 @@
         console.error("[GoatCounter] Could not load total visitor count:", countUrl, error);
       });
   })();
-  $("#foot").textContent = `© ${new Date().getFullYear()} ${D.profile.name}`;
   const GMAIL = to => `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent("Hello from your portfolio")}&body=${encodeURIComponent("Hi Sahithi,\n\nI saw your portfolio and wanted to reach out about ")}`;
   (function socials() {
     const l = D.profile.links, out = [];
