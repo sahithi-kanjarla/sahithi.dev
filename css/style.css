@@ -622,6 +622,7 @@ body.routed .mnav-btn, body.routed .mnav { display: none !important; }
 @media (prefers-reduced-motion: reduce) { .mnav { animation: none; } }
 
 /* ---------- dandelion meadow above the footer (js/meadow.js) ---------- */
-.meadow { position: relative; height: 150px; margin-top: 10px; }
-.meadow canvas { position: absolute; bottom: 0; left: 50%; width: 100vw; height: 330px; transform: translateX(-50%); pointer-events: none; z-index: 3; }
-@media (max-width: 760px) { .meadow { height: 118px; } .meadow canvas { height: 270px; } }
+/* stays inside the main column, between its dotted side lines */
+.meadow { position: relative; height: 104px; margin-top: 10px; }
+.meadow canvas { position: absolute; bottom: 0; left: 0; width: 100%; height: 250px; pointer-events: none; z-index: 3; }
+@media (max-width: 760px) { .meadow { height: 88px; } .meadow canvas { height: 210px; } }

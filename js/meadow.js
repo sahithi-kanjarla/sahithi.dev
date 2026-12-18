@@ -18,7 +18,8 @@
   const easeOut = x => 1 - Math.pow(1 - x, 3);
 
   let W = 0, H = 0, dpr = 1, ground = 0, meadowH = 0, small = false;
-  let blades = [], groups = [], clocks = [], flowers = [], seeds = [], petals = [];
+  let blades = [], groups = [], clocks = [], flowers = [], seeds = [], petals = [], birds = [], leaves = [];
+  const SZ = .7;        // everything a bit smaller than the first version
   let t = 0, nextDrift = 2;
   const ptr = { x: -1e4, y: -1e4, vx: 0, lt: 0 };
   // moving the pointer through the meadow makes a gust: it follows the pointer,
@@ -55,9 +56,9 @@
   // draws a seed head centred at 0,0 into g; on[i] says which seeds are still attached
   function drawHead(g, r, on) {
     const body = g.createRadialGradient(0, 0, r * .1, 0, 0, r * 1.08);
-    body.addColorStop(0, "rgba(214,212,200,.34)");
-    body.addColorStop(.7, "rgba(228,226,216,.16)");
-    body.addColorStop(1, "rgba(240,238,230,0)");
+    body.addColorStop(0, "rgba(186,184,166,.5)");
+    body.addColorStop(.7, "rgba(200,198,182,.32)");
+    body.addColorStop(1, "rgba(210,208,194,0)");
     g.fillStyle = body;
     g.beginPath(); g.arc(0, 0, r * 1.08, 0, TAU); g.fill();
     g.lineCap = "round";
@@ -82,7 +83,16 @@
         for (const h of s.hairs) { g.moveTo(px, py); g.lineTo(px + h[0] * hl, py + h[1] * hl); }
       }
       g.strokeStyle = `rgba(255,255,255,${a})`; g.lineWidth = 1.05; g.stroke();
-      g.strokeStyle = `rgba(184,182,172,${a * .5})`; g.lineWidth = .36; g.stroke();
+      g.strokeStyle = `rgba(146,144,128,${a * .7})`; g.lineWidth = .32; g.stroke();
+    }
+    // the fine, slightly silvery rim made by all the hair tips, so the ball reads against a pale page
+    let any = false;
+    for (let i = 0; i < NS; i++) if (on[i] && HEAD[i].layer === 2) { any = true; break; }
+    if (any) {
+      g.strokeStyle = "rgba(140,138,122,.5)"; g.lineWidth = .55;
+      g.setLineDash([1.2, 1.6]);
+      g.beginPath(); g.arc(0, 0, r * 1.02, 0, TAU); g.stroke();
+      g.setLineDash([]);
     }
   }
 
@@ -192,7 +202,7 @@
       L.cols.forEach(() => groups.push([]));
       for (let i = 0; i < n; i++) {
         const tall = Math.random() < .07;
-        const b = { x: rand(-12, W + 12), h: (tall ? rand(48, 66) : rand(L.h[0], L.h[1])) * (small ? .85 : 1),
+        const b = { x: rand(-12, W + 12), h: (tall ? rand(48, 66) : rand(L.h[0], L.h[1])) * (small ? .85 : 1) * SZ,
           w: rand(L.w[0], L.w[1]), lean: rand(-.28, .28), ph: rand(0, TAU), a: 0, v: 0, sway: L.sway, layer: li };
         b.stiff = 18 + 520 / b.h;
         b.a = b.lean;
@@ -201,10 +211,11 @@
       }
     });
     clocks = [];
-    const nc = Math.max(6, Math.round(W / (small ? 58 : 82)));
+    // more clocks, on shorter, thinner stems, so the heads read as round puffs
+    const nc = Math.max(8, Math.round(W / (small ? 38 : 44)));
     for (let i = 0; i < nc; i++) {
-      const r = rand(12, 16.5) * (small ? .85 : 1);
-      const c = { x: (i + .5) / nc * W + rand(-26, 26), h: rand(.58, .96) * meadowH, r, bend: rand(-.1, .1),
+      const r = rand(11, 14) * (small ? .9 : 1);
+      const c = { x: (i + .5) / nc * W + rand(-18, 18), h: rand(.28, .52) * meadowH, r, bend: rand(-.1, .1),
         a: 0, v: 0, state: "full", bt: 0, wait: 0, grow: 1, released: 0, order: null, keep: null,
         head: [0, 0], rot: 0, on: new Uint8Array(NS).fill(1) };
       c.a = c.bend; c.stiff = 9 + 300 / c.h;
@@ -212,15 +223,141 @@
       clocks.push(c);
     }
     flowers = [];
-    const nf = Math.round(nc * 1.6);
+    const nf = Math.round(nc * 3);
     for (let i = 0; i < nf; i++) {
       const daisy = i % 5 < 2;
-      const f = { x: rand(12, W - 12), h: rand(.16, daisy ? .45 : .38) * meadowH, s: rand(.75, 1.05), bend: rand(-.15, .15), a: 0, v: 0,
+      const f = { x: rand(8, W - 8), h: rand(.14, daisy ? .36 : .3) * meadowH, s: rand(.75, 1.05) * .85, bend: rand(-.15, .15), a: 0, v: 0,
         daisy, petals: 7, regrow: 0 };
       f.a = f.bend; f.stiff = 14 + 200 / f.h;
       flowers.push(f);
     }
+    // the flat, toothed dandelion leaves at the foot of the plants
+    leaves = [];
+    for (const p of [...clocks, ...flowers.filter(f => !f.daisy)]) {
+      const n = 2 + ((Math.random() * 2) | 0);
+      for (let k = 0; k < n; k++) {
+        const side = k % 2 ? 1 : -1;
+        leaves.push({ x: p.x + rand(-2, 2), len: rand(9, 16), ang: side * rand(.35, 1.15), w: rand(2.2, 3.2), col: Math.random() < .5 ? "#5f7f42" : "#6b8b4b" });
+      }
+    }
     SEED = seedSprite(); FLOWER = flowerSprite(); DAISY = daisySprite(); petals = [];
+    // a few little sparrows hopping about in the grass
+    birds = [];
+    const nb = small ? 3 : 4;
+    for (let i = 0; i < nb; i++) {
+      birds.push({ x: (i + .5) / nb * W + rand(-40, 40), y: ground - 1, vx: 0, vy: 0, face: Math.random() < .5 ? -1 : 1,
+        state: "ground", t: rand(0, 2), hop: 0, peck: 0, flap: rand(0, TAU), away: 0, wait: 0, tx: 0, grp: null, s: rand(1.3, 1.5) });
+    }
+  }
+
+  /* ---------- sparrows ---------- */
+  // On the ground they hop, turn and peck. Come close (or sweep a gust over them) and they
+  // fly off, always the same way the breeze is going. Sometimes the ones nearby go up
+  // with it as a little flock, sometimes one leaves alone. They come back the same way.
+  let nextHop = 5, flow = 1;
+  function takeOff(b, delay, grp) {
+    b.state = "startled"; b.wait = delay; b.grp = grp;
+  }
+  function stepBirds(dt) {
+    if (gust.s > .3) flow = gust.dir;
+    // now and then one sparrow flits a little way along by itself, so the meadow never goes still
+    if ((nextHop -= dt) <= 0) {
+      nextHop = rand(4, 8);
+      const g = birds.filter(b => b.state === "ground");
+      const b = g[(Math.random() * g.length) | 0];
+      if (b) {
+        let tx = b.x + rand(70, 180) * flow;
+        if (tx < W * .06 || tx > W * .94) tx = b.x - rand(70, 180) * flow;   // no room ahead: the odd one goes back
+        b.tx = clamp(tx, W * .06, W * .94);
+        b.face = Math.sign(b.tx - b.x) || 1; b.vx = b.face * 60; b.vy = -110; b.y = ground - 3; b.state = "land";
+      }
+    }
+    for (const b of birds) {
+      if (b.state === "ground") {
+        const dx = b.x - ptr.x, dy = b.y - ptr.y;
+        if ((ptr.x > -1e3 && dx * dx + dy * dy < 60 * 60) || gustAt(b.x) > .7) {
+          const grp = { away: rand(2.5, 5), y: rand(ground - meadowH - 120, ground - meadowH - 50), dir: flow, n: 0 };
+          takeOff(b, 0, grp);
+          // half the time the others close by go up with it, a moment apart
+          if (Math.random() < .5) {
+            for (const o of birds) if (o !== b && o.state === "ground" && Math.abs(o.x - b.x) < 240) takeOff(o, rand(.08, .4), grp);
+          }
+          continue;
+        }
+        if (b.hop > 0) {
+          b.hop -= dt;
+          b.x += b.face * 30 * dt;
+          b.y = ground - 1 - Math.sin(clamp(1 - b.hop / .22, 0, 1) * PI) * 4;
+          if (b.hop <= 0) b.y = ground - 1;
+        } else if ((b.t -= dt) <= 0) {
+          const r = Math.random();
+          if (b.x < 24) b.face = 1; else if (b.x > W - 24) b.face = -1;
+          if (r < .45) b.hop = .22; else if (r < .65) b.face *= -1; else b.peck = .4;
+          b.t = rand(.5, 2);
+        }
+        if (b.peck > 0) b.peck -= dt;
+      } else if (b.state === "startled") {
+        if ((b.wait -= dt) <= 0) {
+          const dir = b.grp.dir;
+          b.state = "fly"; b.vx = dir * rand(110, 150); b.vy = rand(-165, -125); b.face = dir; b.y = ground - 2;
+        }
+      } else if (b.state === "fly") {
+        b.flap += dt * 24;
+        b.vy += (-70 - b.vy) * dt * .8;
+        b.vx += (b.face * 170 - b.vx) * dt * .5;
+        b.x += b.vx * dt; b.y += b.vy * dt;
+        if (b.y < -20 || b.x < -30 || b.x > W + 30) { b.state = "away"; b.away = b.grp.away + (b.grp.n++) * rand(.15, .35); }
+      } else if (b.state === "away") {
+        if ((b.away -= dt) <= 0) {
+          // they come back in from behind, still flying the same way
+          const dir = b.grp.dir;
+          b.face = dir; b.x = dir > 0 ? -20 : W + 20; b.y = b.grp.y + rand(-12, 12);
+          b.tx = rand(W * .12, W * .88); b.vx = dir * 90; b.vy = 0; b.state = "land";
+        }
+      } else if (b.state === "land") {
+        const dx = b.tx - b.x, dy = (ground - 1) - b.y, d = Math.max(.1, Math.hypot(dx, dy));
+        const sp = Math.min(120, d * 1.8 + 25);
+        b.vx += (dx / d * sp - b.vx) * dt * 3; b.vy += (dy / d * sp - b.vy) * dt * 3;
+        b.x += b.vx * dt; b.y += b.vy * dt;
+        // flaps hard, then glides in, then flares to land
+        b.flap += dt * (d > 90 ? 22 : d > 25 ? 4 : 26);
+        if (Math.abs(b.vx) > 5) b.face = Math.sign(b.vx);
+        if (d < 3) { b.state = "ground"; b.y = ground - 1; b.vx = b.vy = 0; b.t = rand(.6, 1.6); }
+      }
+    }
+  }
+
+  function drawBird(b) {
+    const flying = b.state === "fly" || b.state === "land";
+    ctx.setTransform(dpr * b.face * b.s, 0, 0, dpr * b.s, b.x * dpr, b.y * dpr);
+    ctx.globalAlpha = 1;
+    if (!flying) {
+      const pk = b.peck > 0 ? Math.sin(b.peck / .4 * PI) * .7 : 0;
+      ctx.fillStyle = "#7d6754";
+      ctx.beginPath(); ctx.moveTo(-3.2, -4.6); ctx.lineTo(-8.2, -6.4); ctx.lineTo(-7.8, -4.4); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(0, -4.2, 4.4, 3, -.15, 0, TAU); ctx.fill();
+      ctx.save(); ctx.translate(3.3, -6.3); ctx.rotate(pk);
+      ctx.beginPath(); ctx.arc(0, 0, 2.3, 0, TAU); ctx.fill();
+      ctx.fillStyle = "#cfae74"; ctx.beginPath(); ctx.moveTo(1.9, -.5); ctx.lineTo(3.9, .3); ctx.lineTo(1.9, .9); ctx.fill();
+      ctx.fillStyle = "#1d1a17"; ctx.beginPath(); ctx.arc(.8, -.5, .45, 0, TAU); ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = "#5e4b3c"; ctx.beginPath(); ctx.ellipse(-.8, -4.7, 3, 1.6, -.2, 0, TAU); ctx.fill();
+      ctx.fillStyle = "rgba(236,224,204,.9)"; ctx.beginPath(); ctx.ellipse(.8, -2.7, 2.5, 1.1, -.1, 0, TAU); ctx.fill();
+      ctx.strokeStyle = "#6b5a48"; ctx.lineWidth = .55;
+      ctx.beginPath(); ctx.moveTo(-.2, -1.5); ctx.lineTo(-.5, 0); ctx.moveTo(1.2, -1.5); ctx.lineTo(1.4, 0); ctx.stroke();
+    } else {
+      ctx.rotate(clamp(Math.atan2(b.vy, Math.abs(b.vx)), -.7, .7));
+      const w = Math.sin(b.flap);
+      ctx.fillStyle = "#5e4b3c";            // far wing
+      ctx.beginPath(); ctx.moveTo(1, -.6); ctx.quadraticCurveTo(-.5, -1 - 6 * w, -3.5, -1.2 - 5.5 * w); ctx.quadraticCurveTo(-1.6, -.6, -1.2, -.2); ctx.fill();
+      ctx.fillStyle = "#7d6754";
+      ctx.beginPath(); ctx.moveTo(-3.5, -.3); ctx.lineTo(-8, -1.4); ctx.lineTo(-7.8, .6); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(0, 0, 4.6, 2.2, 0, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.arc(4, -.7, 2, 0, TAU); ctx.fill();
+      ctx.fillStyle = "#cfae74"; ctx.beginPath(); ctx.moveTo(5.6, -1); ctx.lineTo(7.3, -.4); ctx.lineTo(5.6, .1); ctx.fill();
+      ctx.fillStyle = "#6c5644";            // near wing
+      ctx.beginPath(); ctx.moveTo(1.6, -.4); ctx.quadraticCurveTo(-.2, -1 - 8.5 * w, -4.5, -1.4 - 7 * w); ctx.quadraticCurveTo(-2, -.2, -1.4, .2); ctx.fill();
+    }
   }
 
   let builtW = -1;
@@ -362,6 +499,7 @@
       s.rot += (tilt - s.rot) * (1 - Math.exp(-dt * 1.8));
     }
     seeds = seeds.filter(s => s.age < s.life && s.x < W + 30 && s.x > -30 && s.y > -30);
+    stepBirds(dt);
     // every few seconds a single seed slips away by itself
     nextDrift -= dt;
     if (nextDrift <= 0) {
@@ -375,9 +513,9 @@
 
   function drawGround() {
     const g = ctx.createLinearGradient(0, ground - meadowH, 0, ground);
-    g.addColorStop(0, "rgba(246,240,224,0)");
-    g.addColorStop(.55, "rgba(244,238,220,.55)");
-    g.addColorStop(1, "rgba(232,230,208,.85)");
+    g.addColorStop(0, "rgba(236,238,220,0)");
+    g.addColorStop(.35, "rgba(230,234,212,.7)");
+    g.addColorStop(1, "rgba(214,222,190,.95)");
     ctx.fillStyle = g;
     ctx.fillRect(0, ground - meadowH, W, meadowH + 1);
   }
@@ -409,17 +547,61 @@
     return [hx, hy];
   }
 
+  // a leaf with saw-tooth edges, lying low and pointing up and out
+  function drawLeaves() {
+    for (const l of leaves) {
+      const ca = Math.cos(l.ang - PI / 2), sa = Math.sin(l.ang - PI / 2);
+      ctx.setTransform(ca * dpr, sa * dpr, -sa * dpr, ca * dpr, l.x * dpr, ground * dpr);
+      ctx.fillStyle = l.col;
+      ctx.beginPath(); ctx.moveTo(0, -l.w * .3);
+      const teeth = 4;
+      for (let i = 1; i <= teeth; i++) {
+        const x0 = l.len * (i - .5) / teeth, x1 = l.len * i / teeth, wv = l.w * (1 - i / (teeth + 1) * .7);
+        ctx.lineTo(x0, -wv * 1.25); ctx.lineTo(x1, -wv * .55);
+      }
+      ctx.lineTo(l.len + 1.5, 0);
+      for (let i = teeth; i >= 1; i--) {
+        const x0 = l.len * (i - .5) / teeth, x1 = l.len * (i - 1) / teeth, wv = l.w * (1 - i / (teeth + 1) * .7);
+        ctx.lineTo(x0, wv * 1.25); ctx.lineTo(x1, wv * .55);
+      }
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  // a dandelion stalk: thin, pale and hollow-looking, with a faint light edge
+  function stalk(x, h, a) {
+    const s = Math.sin(a), c = Math.cos(a), hx = x + s * h, hy = ground - c * h;
+    const mx = x + Math.sin(a * .5) * h * .45, my = ground - h * .6;
+    ctx.strokeStyle = "#8fa66c"; ctx.lineWidth = 1.15;
+    ctx.beginPath(); ctx.moveTo(x, ground + 1); ctx.quadraticCurveTo(mx, my, hx, hy); ctx.stroke();
+    ctx.strokeStyle = "rgba(226,236,204,.7)"; ctx.lineWidth = .4;
+    ctx.beginPath(); ctx.moveTo(x - .25, ground); ctx.quadraticCurveTo(mx - .25, my, hx - .25, hy + 2); ctx.stroke();
+    return [hx, hy];
+  }
+  // the little green bracts that curl back down under a seed head
+  function bracts(x, y, a) {
+    ctx.strokeStyle = "#7e9759"; ctx.lineWidth = .7;
+    ctx.beginPath();
+    for (let i = -2; i <= 2; i++) {
+      const bx = x + i * .9 + Math.sin(a) * 2, by = y + 2.4;
+      ctx.moveTo(bx, by); ctx.quadraticCurveTo(bx + i * 1.6, by + 1.2, bx + i * 1.9, by + 4.2);
+    }
+    ctx.stroke();
+  }
+
   function draw() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalAlpha = 1;
     ctx.clearRect(0, 0, W, H);
     drawGround();
     drawGroup(0); drawGroup(1); drawGroup(2);
+    drawLeaves();
     ctx.lineCap = "round";
     // stems first so the heads sit on top of them
     ctx.globalAlpha = 1;
-    for (const f of flowers) f.head = stemPath(f.x, f.h, f.a, 1.3, "#7d9858");
-    for (const c of clocks) { c.head = stemPath(c.x, c.h, c.a, 1.55, "#93a571"); c.rot = c.a * .6; }
+    for (const f of flowers) f.head = stemPath(f.x, f.h, f.a, 1.1, "#7d9858");
+    for (const c of clocks) { c.head = stalk(c.x, c.h, c.a); c.rot = c.a * .6; bracts(c.head[0], c.head[1], c.a); }
     for (const f of flowers) put(f.daisy ? DAISY : FLOWER, f.head[0], f.head[1], f.a * .5, f.s, 1);
     for (const c of clocks) {
       const [x, y] = c.head;
@@ -436,7 +618,10 @@
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     drawGroup(3); drawGroup(4); drawGroup(5);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     drawGroup(6); drawGroup(7); drawGroup(8);
+    for (const b of birds) if (b.state !== "away") drawBird(b);   // in front of the grass so they are easy to see
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     for (const s of seeds) {
       let a = Math.min(1, s.age / .25) * clamp((s.life - s.age) / 2.5, 0, 1) * clamp(s.y / 70, 0, 1);
       if (a > .01) put(SEED, s.x, s.y, s.rot, s.z, a);
